@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeoPACK</title>
+<meta name="claude:search" content="Página web de NeoPACK, una app de escritorio para talleres de cajas rígidas y de cartón. Muestra cajas en 3D con su diseño, el troquel en 2D, el acomodo en el pliego, la cotización y el precio de la suscripción con prueba gratis. Fondo oscuro con letras metálicas y azul eléctrico; es una landing page de producto.">
+<meta name="description" content="NeoPACK: calcula, arma y cotiza cajas rígidas y de cartón. Troquel 2D, vista 3D con tu diseño, material para el pedido y cotización en PDF. 30 días gratis.">
+<link rel="icon" href="img/logo-naranja.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1016;--panel:#161b25;--line:#283041;--ink:#eef1f5;--muted:#a3adbb;--blue:#3d7eff;--blue2:#2a63e0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;transition:background-color .7s ease}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:400;line-height:1.02}
+h2{font:clamp(34px,5.4vw,64px)/1.02 Anton,Impact,sans-serif;text-transform:uppercase}
+.metal{background:linear-gradient(180deg,#fff 0%,#d9dee5 40%,#8e98a5 56%,#e9edf2 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.band{padding-block:clamp(48px,7vw,110px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.lead{color:var(--muted);font-size:clamp(16px,1.6vw,19px);max-width:46ch;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:16px;cursor:pointer}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:hover{border-color:#fff}.btn.p:hover{background:var(--blue2)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* barra de arriba */
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);background:rgba(10,12,17,.88);border-bottom:1px solid rgba(255,255,255,.06)}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 22px/1 Inter,"Segoe UI",system-ui,sans-serif;letter-spacing:-.02em;color:#eef0f6}
+.marca img{width:30px;height:30px}
+.marca b{color:#3d7eff;font-weight:700}
+.hero .marca{font-size:clamp(30px,3.4vw,44px);gap:16px;margin:0 0 22px}
+.hero .marca img{width:clamp(44px,4.6vw,60px);height:auto}
+nav .links{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15px}
+nav .links a{text-decoration:none;color:var(--muted)}nav .links a:hover{color:#fff}
+nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media(max-width:720px){nav .links{display:none}nav .btn{margin-left:auto}}
+
+/* portada */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:clamp(16px,3vw,48px);min-height:calc(100svh - 64px);padding-block:clamp(28px,5vw,64px);background:radial-gradient(60% 60% at 70% 45%,#2a3142 0%,rgba(13,16,22,0) 70%)}
+.para{color:var(--muted);font-weight:600;margin:0 0 14px}
+.hero h1{font:clamp(54px,9.4vw,132px)/.95 Anton,Impact,sans-serif;text-transform:uppercase}
+.hero h1 .w{display:inline-block;white-space:nowrap}
+.hero h1 .l{display:inline-block;background:linear-gradient(180deg,#fff 0%,#d9dee5 40%,#8e98a5 56%,#e9edf2 100%);-webkit-background-clip:text;background-clip:text;color:transparent;animation:cae .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*38ms)}
+@keyframes cae{from{opacity:0;transform:translateY(-.55em) rotate(-6deg)}to{opacity:1;transform:none}}
+.giro{display:inline-block;margin-top:16px;padding:6px 18px 8px;border-radius:10px;transform:rotate(-3deg);background:var(--blue);color:#fff;font:clamp(26px,3.6vw,46px)/1.1 Anton,Impact,sans-serif;text-transform:uppercase;transition:background-color .4s}
+.giro span{display:inline-block}
+.giro span.sale{animation:entra .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes entra{from{opacity:0;transform:translateY(60%)}to{opacity:1;transform:none}}
+.hero .lead{margin-top:22px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.foto{position:relative;aspect-ratio:1400/950;border-radius:18px;overflow:hidden;border:1px solid #262e3d;background:#151821}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .foto img{opacity:0;animation:cuadro 9s infinite}
+.hero .foto img:nth-child(1){opacity:1;animation-delay:0s}
+.hero .foto img:nth-child(2){animation-delay:3s}
+.hero .foto img:nth-child(3){animation-delay:6s}
+@keyframes cuadro{0%,30%{opacity:1}36%,94%{opacity:0}100%{opacity:1}}
+@media(max-width:820px){.hero{grid-template-columns:1fr;min-height:0}}
+
+/* cinta de nombres */
+.cinta{overflow:hidden;border-block:1px solid rgba(255,255,255,.08);padding:14px 0;white-space:nowrap}
+.cinta div{display:inline-flex;gap:28px;align-items:center;animation:corre 38s linear infinite;font:22px Anton,Impact,sans-serif;text-transform:uppercase;color:#cfd5dd}
+.cinta i{width:12px;height:12px;background:var(--blue);transform:rotate(45deg);display:inline-block;border-radius:2px}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* modelos */
+.cajas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);margin-top:36px}
+.caja{position:relative;border:0;padding:0;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.caja .foto img{transition:opacity .5s}
+.caja .foto img+img{opacity:0}
+.caja.abre .foto img{opacity:0}.caja.abre .foto img+img{opacity:1}
+@media(hover:hover){.caja:hover .foto img{opacity:0}.caja:hover .foto img+img{opacity:1}}
+.caja .foto{display:block}.caja .nom{display:block;font:clamp(28px,3vw,40px)/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.caja .txt{display:block;margin:6px 0 0;color:#d4d9e0;max-width:38ch}
+.caja .pista{display:inline-block;margin-top:8px;font-size:14px;color:var(--muted)}
+.caja:first-child{grid-column:1/-1}
+.caja:first-child .foto{max-width:760px;margin-inline:auto}
+@media(max-width:720px){.cajas{grid-template-columns:1fr}}
+
+/* pantalla de la app */
+.pantalla{border-radius:14px;overflow:hidden;border:1px solid #303a4d;box-shadow:0 30px 80px rgba(0,0,0,.55);background:#0f131b}
+.pantalla .barra{display:flex;gap:6px;padding:9px 12px;background:#1a202c}
+.pantalla .barra i{width:10px;height:10px;border-radius:50%;background:#3b4558}
+.dos{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center}
+@media(max-width:820px){.dos{grid-template-columns:1fr}}
+
+/* del plano a la caja */
+.plano{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);margin-top:28px}
+.plano .fija{position:sticky;top:76px;align-self:start}
+.plano .fija .foto img{opacity:0;transition:opacity .6s}
+.plano .fija .foto img.ve{opacity:1}
+.paso{min-height:62vh;display:flex;flex-direction:column;justify-content:center;border-left:3px solid var(--line);padding-left:22px;transition:border-color .4s}
+.paso.ve{border-color:var(--blue)}
+.paso b{font:clamp(26px,3vw,40px)/1.05 Anton,Impact,sans-serif;text-transform:uppercase}
+.paso span{color:var(--muted);margin-top:8px;max-width:36ch}
+.paso .pantalla{margin-top:22px}
+@media(max-width:820px){.plano{grid-template-columns:1fr}.plano .fija{top:64px;z-index:2;background:var(--bg);padding-block:8px}.paso{min-height:48vh}}
+
+/* corrugado y cartulina */
+.carton{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
+.carton figure{margin:0}
+.carton figcaption{margin-top:4px;font-weight:800}
+.carton figcaption span{display:block;font-weight:400;color:var(--muted);font-size:15px}
+@media(max-width:900px){.carton{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* taller */
+.taller{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:36px}
+.taller h3{font:24px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin-top:16px}
+.taller p{margin:6px 0 0;color:var(--muted);max-width:44ch}
+@media(max-width:720px){.taller{grid-template-columns:1fr}}
+
+/* precio */
+.precio{background:var(--blue);color:#fff;border-radius:22px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.precio h2{color:#fff}
+.precio .lead{color:#dfe8ff}
+.cifras{display:grid;gap:14px}
+.cifra{background:rgba(5,15,50,.35);border-radius:16px;padding:18px 22px}
+.cifra b{display:block;font:clamp(44px,6vw,76px)/1 Anton,Impact,sans-serif}
+.cifra span{color:#dfe8ff}
+.precio .btn.p{background:#fff;color:#0b2a8a;border-color:#fff}
+.precio .btn.p:hover{background:#e8eeff}
+.contacto{margin-top:14px;color:#dfe8ff;font-size:15px}
+@media(max-width:820px){.precio{grid-template-columns:1fr}}
+
+footer{padding:40px max(5vw,16px) 56px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;color:var(--muted);font-size:15px;border-top:1px solid rgba(255,255,255,.07)}
+
+
+#avance{position:fixed;left:0;bottom:0;height:3px;width:100%;background:var(--blue);transform-origin:0 50%;transform:scaleX(0);z-index:30}
+
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .hero h1 .l,.giro span.sale{animation:none}
+ .hero .foto img{animation:none;opacity:0}.hero .foto img:nth-child(2){opacity:1}
+ .cinta div{animation:none}
+ body,.caja .foto img,.plano .fija .foto img{transition:none}
+}
+</style>
+</head>
+<body>
+<div id="avance"></div>
+
+<nav>
+  <a class="marca" href="#inicio"><img src="img/logo-naranja.png" alt="">NEO<b>PACK</b></a>
+  <div class="links"><a href="#cajas">Cajas</a><a href="#como">Cómo funciona</a><a href="#taller">Tu taller</a><a href="#precio">Precio</a></div>
+  <a class="btn p" href="#precio">Prueba gratis</a>
+</nav>
+
+<header class="band hero wrap" id="inicio" data-bg="#0d1016">
+  <div>
+    <div class="marca"><img src="img/logo-naranja.png" alt="">NEO<b>PACK</b></div>
+    <p class="para">Para talleres de cajas rígidas y de cartón</p>
+    <h1 id="titulo">Calcula, arma y cotiza</h1>
+    <div class="giro" id="giro"><span>tu caja libro</span></div>
+    <p class="lead">Medidas, troquel, vista 3D, material y precio, en una sola app para tu PC.</p>
+    <div class="acciones">
+      <a class="btn p" href="#precio">Pide 30 días gratis</a>
+      <a class="btn" href="#como">Ver cómo funciona</a>
+    </div>
+  </div>
+  <div class="foto">
+    <img src="img/hero-1.jpg" alt="Caja libro color vino cerrada, en la vista 3D de NeoPACK">
+    <img src="img/hero-2.jpg" alt="La misma caja libro abriéndose">
+    <img src="img/hero-3.jpg" alt="La caja libro abierta, con su interior">
+  </div>
+</header>
+
+<div class="cinta" aria-hidden="true"><div id="cinta"></div></div>
+
+<section class="band" id="cajas" data-bg="#0d1016">
+  <div class="wrap">
+    <h2 class="metal">Tus cajas, en 3D y con tu diseño</h2>
+    <p class="lead">Cada caja se arma con sus medidas reales. Toca una para abrirla.</p>
+    <div class="cajas" id="lista"></div>
+  </div>
+</section>
+
+<section class="band" data-bg="#170c12">
+  <div class="wrap dos">
+    <div>
+      <h2 class="metal">Mira tu forro antes de imprimir</h2>
+      <p class="lead">Sube tu diseño de Illustrator en SVG, PDF o AI y míralo sobre la caja, pieza por pieza.</p>
+    </div>
+    <div class="pantalla"><div class="barra"><i></i><i></i><i></i></div><img src="img/p-forro.jpg" alt="Pantalla de NeoSTRUCT con una caja libro color vino en 3D y la lista de diseños por pieza" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band" id="como" data-bg="#0b0e14">
+  <div class="wrap">
+    <h2 class="metal">Del troquel a la caja armada</h2>
+    <p class="lead">Usa los modelos de la app o sube tu propio troquel.</p>
+    <div class="plano">
+      <div class="fija"><div class="foto" id="cuadros">
+        <img class="ve" src="img/plano-1.jpg" alt="Troquel extendido de una caja con asa y su inserto">
+        <img src="img/plano-2.jpg" alt="La caja con asa a mitad del plegado">
+        <img src="img/plano-3.jpg" alt="La caja con asa armada, con su inserto al lado">
+      </div></div>
+      <div>
+        <div class="paso ve" data-c="0"><b>Dibuja en Illustrator</b><span>Negro para cortar y rojo para doblar, a tamaño real.</span></div>
+        <div class="paso" data-c="1"><b>Marca los dobleces con clics</b><span>Señalas el fondo y la tapa. En cada doblez eliges hacia dónde, los grados y el paso.</span></div>
+        <div class="paso" data-c="2"><b>Míralo armado en 3D</b><span>Paso a paso, con el inserto dentro. Lo guardas en el mismo SVG.</span>
+          <div class="pantalla"><div class="barra"><i></i><i></i><i></i></div><img src="img/p-suaje.jpg" alt="Pantalla Subir un suaje de NeoSTRUCT con el troquel y la caja armándose" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" data-bg="#0b0e14">
+  <div class="wrap">
+    <h2 class="metal">También cartón corrugado y cartulina</h2>
+    <div class="carton" id="carton"></div>
+  </div>
+</section>
+
+<section class="band" data-bg="#0f1420">
+  <div class="wrap dos">
+    <div>
+      <h2 class="metal">El troquel y el pliego, sin calculadora</h2>
+      <p class="lead">Cada pieza con su nombre y sus medidas. Descargas DXF o SVG, y ves cómo se acomodan en el pliego y cuántos cortes lleva.</p>
+    </div>
+    <div style="display:grid;gap:18px">
+      <div class="pantalla"><div class="barra"><i></i><i></i><i></i></div><img src="img/p-troquel.jpg" alt="Desarrollo 2D de una caja con cuello, con el nombre y la medida de cada pieza" loading="lazy"></div>
+      <div class="pantalla"><div class="barra"><i></i><i></i><i></i></div><img src="img/p-pliego.jpg" alt="Acomodo de las piezas de una caja libro en el pliego de cartón" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="taller" data-bg="#0f1420">
+  <div class="wrap">
+    <h2 class="metal">Y lleva tu taller completo</h2>
+    <div class="taller" id="taller-lista"></div>
+  </div>
+</section>
+
+<section class="band" id="precio" data-bg="#0a1124">
+  <div class="wrap precio">
+    <div>
+      <h2>Pruébala 30 días gratis</h2>
+      <p class="lead">La prueba empieza sola al abrir la app. Sin tarjeta y sin capturar nada. Para Windows, y tus datos se guardan en tu PC.</p>
+      <div class="acciones">
+        <a class="btn p" href="https://wa.me/523340470112?text=Hola%2C%20quiero%20probar%20NeoPACK%2030%20d%C3%ADas" target="_blank" rel="noopener">Pide tu prueba por WhatsApp</a>
+      </div>
+      <p class="contacto">WhatsApp 33 4047 0112 · thebrandboxdesign@gmail.com</p>
+    </div>
+    <div class="cifras">
+      <div class="cifra"><b>$499</b><span>MXN al mes</span></div>
+      <div class="cifra"><b>$4,990</b><span>MXN al año, dos meses de regalo</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="marca"><img src="img/logo-naranja.png" alt="">NEO<b>PACK</b></span>
+  <span>NeoPACK es una app de <a href="https://brandbox-private.github.io/BrandBOXdesign/">BrandBOXdesign</a>, hecha en México.</span>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const reducido=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// título: cada letra cae por separado
+const t=$('#titulo');let n=0;
+t.innerHTML=t.textContent.split(' ').map(w=>'<span class="w">'+[...w].map(c=>'<span class="l" style="--i:'+(n++)+'">'+c+'</span>').join('')+'</span>').join(' ');
+
+// palabra que cambia sola
+const giros=[['tu caja libro','#2f6bff'],['tu caja con cuello','#1f7a5a'],['tu cajón con manga','#8a2234'],['tu caja de tapa y fondo','#3a4252'],['tu charola','#b4532a'],['tu caja de cartón','#2f6bff']];
+const g=$('#giro');let k=0;
+if(!reducido)setInterval(()=>{k=(k+1)%giros.length;g.style.background=giros[k][1];g.innerHTML='<span class="sale">'+giros[k][0]+'</span>'},2300);
+
+// cinta
+const nombres=['Caja libro','Caja con cuello','Cajón con manga','Tapa y fondo','Charola abierta','FEFCO 0201','FEFCO 0427','FEFCO 0217','Caja de pizza','Bandeja de cartulina','Tu propio troquel'];
+const una=nombres.map(x=>'<span>'+x+'</span><i></i>').join('');
+$('#cinta').innerHTML=una+una;
+
+// modelos
+const cajas=[
+ ['libro','Caja libro','Ranurada en V, volteada o en piezas separadas: tú eliges cómo se arma.','#121a33'],
+ ['cuello','Caja con cuello','El cuello entra justo en la base y la tapa asienta en su borde.','#0d2a22'],
+ ['cajon','Cajón con manga','El cajón entra con su juego y sale por el frente.','#2c0c13'],
+ ['tapa','Tapa y fondo','Base y tapa con sus forros y la guarda, cada una a su medida.','#0a0a0a'],
+ ['charola','Charola abierta','El forro baja hasta el piso, porque se ve todo por dentro.','#3a1a0e']
+];
+$('#lista').innerHTML=cajas.map(([id,nom,txt,bg])=>'<button class="caja" type="button" aria-pressed="false" data-bg="'+bg+'"><span class="foto"><img src="img/'+id+'-a.jpg" alt="'+nom+' cerrada en 3D" loading="lazy"><img src="img/'+id+'-b.jpg" alt="'+nom+' abierta en 3D" loading="lazy"></span><span class="nom metal">'+nom+'</span><span class="txt">'+txt+'</span><span class="pista">Tócala para abrirla</span></button>').join('');
+document.querySelectorAll('.caja').forEach(b=>b.addEventListener('click',()=>{const a=b.classList.toggle('abre');b.setAttribute('aria-pressed',a)}));
+
+// corrugado y cartulina
+const carton=[['c-0201','FEFCO 0201','Caja regular ranurada'],['c-0427','FEFCO 0427','Caja de envío con cierres laterales'],['c-0217','FEFCO 0217','Caja con asa y fondo automático'],['c-bandeja','Bandeja de cartulina','Con tapa abatible y candados']];
+$('#carton').innerHTML=carton.map(([f,a,b])=>'<figure><div class="foto"><img src="img/'+f+'.jpg" alt="'+a+' armada en 3D" loading="lazy"></div><figcaption>'+a+'<span>'+b+'</span></figcaption></figure>').join('');
+
+// taller
+const taller=[
+ ['p-costos','Cotiza con tu costo real','Tu costo por hora, el material y tu ganancia dan el precio por caja y por cantidad. Sale en PDF para tu cliente.'],
+ ['p-produccion','Sigue cada orden','Compras, servicios externos, ensamble y entrega, con la merma de cada etapa.'],
+ ['p-proyectos','Todos tus proyectos','Nueve estados, de la solicitud a la entrega, cada uno con su fecha.'],
+ ['p-compat','Evita errores de material','Te avisa cuando una combinación no va a funcionar, como DTF UV sobre papel sin plastificar.']
+];
+$('#taller-lista').innerHTML=taller.map(([f,a,b])=>'<div><div class="pantalla"><div class="barra"><i></i><i></i><i></i></div><img src="img/'+f+'.jpg" alt="Pantalla de NeoPACK: '+a+'" loading="lazy"></div><h3 class="metal">'+a+'</h3><p>'+b+'</p></div>').join('');
+
+// el fondo cambia de color según lo que está en pantalla
+const fondos=[...document.querySelectorAll('[data-bg]')];
+const veFondo=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)document.body.style.backgroundColor=e.target.dataset.bg},{rootMargin:'-48% 0px -48% 0px'});
+fondos.forEach(f=>veFondo.observe(f));
+
+// pasos del troquel: cambia la foto fija
+const cuadros=[...document.querySelectorAll('#cuadros img')];
+const pasos=[...document.querySelectorAll('.paso')];
+const vePaso=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const c=+e.target.dataset.c;pasos.forEach(p=>p.classList.toggle('ve',p===e.target));cuadros.forEach((im,i)=>im.classList.toggle('ve',i===c))}},{rootMargin:'-45% 0px -45% 0px'});
+pasos.forEach(p=>vePaso.observe(p));
+
+// barra de avance abajo
+const av=$('#avance');let pend=false;
+addEventListener('scroll',()=>{if(pend)return;pend=true;requestAnimationFrame(()=>{const h=document.documentElement;av.style.transform='scaleX('+(h.scrollTop/((h.scrollHeight-h.clientHeight)||1))+')';pend=false})},{passive:true});
+}
+</script>
+</body>
+</html>
